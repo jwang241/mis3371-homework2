@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Registration Form</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <h1>Patient Registration Form</h1>
+      <p id="todayDate"></p>
+    </header>
+
+    <main class="layout">
+      <section class="form-panel">
+        <form id="registrationForm" novalidate>
+          <fieldset>
+            <legend>Personal Information</legend>
+
+            <div class="form-row">
+              <label for="firstName">First Name *</label>
+              <div class="input-wrap">
+                <input
+                  type="text"
+                  id="firstName"
+                  name="firstName"
+                  required
+                  maxlength="30"
+                  pattern="[A-Za-z'-]{1,30}"
+                  title="Enter 1 to 30 characters. Letters, apostrophes, and dashes only."
+                />
+                <span class="error" id="firstNameError"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="middleInitial">Middle Initial</label>
+              <div class="input-wrap">
+                <input
+                  type="text"
+                  id="middleInitial"
+                  name="middleInitial"
+                  maxlength="1"
+                  pattern="[A-Za-z]?"
+                  title="Optional. Enter one letter only."
+                />
+                <span class="error" id="middleInitialError"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="lastName">Last Name *</label>
+              <div class="input-wrap">
+                <input
+                  type="text"
+                  id="lastName"
+                  name="lastName"
+                  required
+                  maxlength="30"
+                  pattern="[A-Za-z0-9'-]{1,30}"
+                  title="Enter 1 to 30 characters. Letters, apostrophes, dashes, and numbers only."
+                />
+                <span class="error" id="lastNameError"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="dob">Date of Birth *</label>
+              <div class="input-wrap">
+                <input
+                  type="date"
+                  id="dob"
+                  name="dob"
+                  required
+                  title="Enter a valid birth date. It cannot be in the future or more than 120 years ago."
+                />
+                <span class="error" id="dobError"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="idNumber">ID Number *</label>
+              <div class="input-wrap">
+                <input
+                  type="password"
+                  id="idNumber"
+                  name="idNumber"
+                  required
+                  minlength="4"
+                  maxlength="20"
+                  pattern="[A-Za-z0-9]{4,20}"
+                  title="Enter 4 to 20 letters or numbers. This field is obscured like a password."
+                />
+                <span class="error" id="idNumberError"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Contact Information</legend>
+
+            <div class="form-row">
+              <label for="email">Email Address *</label>
+              <div class="input-wrap">
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}"
+                  title="Enter a valid email in the format name@domain.tld"
+                />
+                <span class="error" id="emailError"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="phone">Phone Number *</label>
+              <div class="input-wrap">
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  required
+                  pattern="\d{3}-\d{3}-\d{4}"
+                  placeholder="713-555-1234"
+                  title="Enter a 10-digit phone number in the format 000-000-0000."
+                />
+                <span class="error" id="phoneError"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Address</legend>
+
+            <div class="form-row">
+              <label for="address1">Address Line 1 *</label>
+              <div class="input-wrap">
+                <input
+                  type="text"
+                  id="address1"
+                  name="address1"
+                  required
+                  minlength="2"
+                  maxlength="30"
+                  title="Required. Enter 2 to 30 characters."
+                />
+                <span class="error" id="address1Error"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="address2">Address Line 2</label>
+              <div class="input-wrap">
+                <input
+                  type="text"
+                  id="address2"
+                  name="address2"
+                  minlength="2"
+                  maxlength="30"
+                  title="Optional. If entered, use 2 to 30 characters."
+                />
+                <span class="error" id="address2Error"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="city">City *</label>
+              <div class="input-wrap">
+                <input
+                  type="text"
+                  id="city"
+                  name="city"
+                  required
+                  minlength="2"
+                  maxlength="30"
+                  title="Required. Enter 2 to 30 characters."
+                />
+                <span class="error" id="cityError"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="state">State *</label>
+              <div class="input-wrap">
+                <select id="state" name="state" required title="Select a valid state code.">
+                  <option value="">-- Select State --</option>
+                  <option value="AL">AL</option>
+                  <option value="AK">AK</option>
+                  <option value="AZ">AZ</option>
+                  <option value="AR">AR</option>
+                  <option value="CA">CA</option>
+                  <option value="CO">CO</option>
+                  <option value="CT">CT</option>
+                  <option value="DE">DE</option>
+                  <option value="DC">DC</option>
+                  <option value="FL">FL</option>
+                  <option value="GA">GA</option>
+                  <option value="HI">HI</option>
+                  <option value="ID">ID</option>
+                  <option value="IL">IL</option>
+                  <option value="IN">IN</option>
+                  <option value="IA">IA</option>
+                  <option value="KS">KS</option>
+                  <option value="KY">KY</option>
+                  <option value="LA">LA</option>
+                  <option value="ME">ME</option>
+                  <option value="MD">MD</option>
+                  <option value="MA">MA</option>
+                  <option value="MI">MI</option>
+                  <option value="MN">MN</option>
+                  <option value="MS">MS</option>
+                  <option value="MO">MO</option>
+                  <option value="MT">MT</option>
+                  <option value="NE">NE</option>
+                  <option value="NV">NV</option>
+                  <option value="NH">NH</option>
+                  <option value="NJ">NJ</option>
+                  <option value="NM">NM</option>
+                  <option value="NY">NY</option>
+                  <option value="NC">NC</option>
+                  <option value="ND">ND</option>
+                  <option value="OH">OH</option>
+                  <option value="OK">OK</option>
+                  <option value="OR">OR</option>
+                  <option value="PA">PA</option>
+                  <option value="PR">PR</option>
+                  <option value="RI">RI</option>
+                  <option value="SC">SC</option>
+                  <option value="SD">SD</option>
+                  <option value="TN">TN</option>
+                  <option value="TX">TX</option>
+                  <option value="UT">UT</option>
+                  <option value="VT">VT</option>
+                  <option value="VA">VA</option>
+                  <option value="WA">WA</option>
+                  <option value="WV">WV</option>
+                  <option value="WI">WI</option>
+                  <option value="WY">WY</option>
+                </select>
+                <span class="error" id="stateError"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="zip">Zip Code *</label>
+              <div class="input-wrap">
+                <input
+                  type="text"
+                  id="zip"
+                  name="zip"
+                  required
+                  pattern="\d{5}(-\d{4})?"
+                  placeholder="77002 or 77002-1234"
+                  title="Enter 5 digits or ZIP+4 in the format 12345 or 12345-6789."
+                />
+                <span class="error" id="zipError"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Health and Preferences</legend>
+
+            <div class="form-row top-align">
+              <label>Check all conditions that apply *</label>
+              <div class="input-wrap">
+                <div class="option-grid six-options">
+                  <label class="choice-item">
+                    <input type="checkbox" name="conditions" value="Chicken Pox" />
+                    <span>Chicken Pox</span>
+                  </label>
+                  <label class="choice-item">
+                    <input type="checkbox" name="conditions" value="Measles" />
+                    <span>Measles</span>
+                  </label>
+                  <label class="choice-item">
+                    <input type="checkbox" name="conditions" value="Mumps" />
+                    <span>Mumps</span>
+                  </label>
+                  <label class="choice-item">
+                    <input type="checkbox" name="conditions" value="Diabetes" />
+                    <span>Diabetes</span>
+                  </label>
+                  <label class="choice-item">
+                    <input type="checkbox" name="conditions" value="Heart Disease" />
+                    <span>Heart Disease</span>
+                  </label>
+                  <label class="choice-item">
+                    <input type="checkbox" name="conditions" value="Covid-19" />
+                    <span>Covid-19</span>
+                  </label>
+                </div>
+                <span class="error" id="conditionsError"></span>
+              </div>
+            </div>
+
+            <div class="form-row top-align">
+              <label>Vaccination Status *</label>
+              <div class="input-wrap">
+                <div class="option-grid three-options">
+                  <label class="choice-item radio-item">
+                    <input type="radio" name="vaccinated" value="Yes" required />
+                    <span>Yes</span>
+                  </label>
+                  <label class="choice-item radio-item">
+                    <input type="radio" name="vaccinated" value="No" />
+                    <span>No</span>
+                  </label>
+                  <label class="choice-item radio-item">
+                    <input type="radio" name="vaccinated" value="Unsure" />
+                    <span>Unsure</span>
+                  </label>
+                </div>
+                <span class="error" id="vaccinatedError"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="painLevel">Level of Pain: <span id="painValue">5</span></label>
+              <div class="input-wrap">
+                <input
+                  type="range"
+                  id="painLevel"
+                  name="painLevel"
+                  min="0"
+                  max="10"
+                  step="1"
+                  value="5"
+                  title="Slide to select your current level of pain from 0 to 10."
+                />
+                <div class="range-help">0 = none, 10 = severe</div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="symptoms">Describe Symptoms</label>
+              <div class="input-wrap">
+                <textarea
+                  id="symptoms"
+                  name="symptoms"
+                  rows="5"
+                  maxlength="300"
+                  title='Optional. Do not use double quotes.'
+                ></textarea>
+                <span class="error" id="symptomsError"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Account Setup</legend>
+
+            <div class="form-row">
+              <label for="userId">Desired User ID *</label>
+              <div class="input-wrap">
+                <input
+                  type="text"
+                  id="userId"
+                  name="userId"
+                  required
+                  minlength="5"
+                  maxlength="30"
+                  pattern="[A-Za-z][A-Za-z0-9_-]{4,29}"
+                  title="5 to 30 characters. Must begin with a letter. Letters, numbers, underscores, and dashes only. No spaces."
+                />
+                <span class="error" id="userIdError"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="password">Password *</label>
+              <div class="input-wrap">
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  required
+                  minlength="8"
+                  maxlength="30"
+                  pattern='^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#%^&*()\-_=+\\/<>.,`~])[A-Za-z\d!@#%^&*()\-_=+\\/<>.,`~]{8,30}$'
+                  title='8 to 30 characters with at least 1 uppercase, 1 lowercase, 1 number, and 1 special character. Double quotes are not allowed.'
+                />
+                <span class="error" id="passwordError"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="confirmPassword">Re-enter Password *</label>
+              <div class="input-wrap">
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  required
+                  minlength="8"
+                  maxlength="30"
+                  title="Re-enter the exact same password."
+                />
+                <span class="error" id="confirmPasswordError"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="button-row">
+            <button type="button" id="reviewBtn">Review</button>
+            <button type="submit">Submit</button>
+            <button type="reset" id="resetBtn">Start Over</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="review-panel">
+        <h2>Please Review This Information</h2>
+        <div id="reviewMessage" class="review-message">
+          Click <strong>Review</strong> to display the form information here.
+        </div>
+
+        <table id="reviewTable" class="review-table hidden">
+          <tbody>
+            <tr>
+              <th>Name</th>
+              <td id="reviewName"></td>
+              <td id="reviewNameStatus"></td>
+            </tr>
+            <tr>
+              <th>Date of Birth</th>
+              <td id="reviewDob"></td>
+              <td id="reviewDobStatus"></td>
+            </tr>
+            <tr>
+              <th>ID Number</th>
+              <td id="reviewIdNumber"></td>
+              <td id="reviewIdNumberStatus"></td>
+            </tr>
+            <tr>
+              <th>Email Address</th>
+              <td id="reviewEmail"></td>
+              <td id="reviewEmailStatus"></td>
+            </tr>
+            <tr>
+              <th>Phone Number</th>
+              <td id="reviewPhone"></td>
+              <td id="reviewPhoneStatus"></td>
+            </tr>
+            <tr>
+              <th>Address</th>
+              <td id="reviewAddress"></td>
+              <td id="reviewAddressStatus"></td>
+            </tr>
+            <tr>
+              <th>Conditions</th>
+              <td id="reviewConditions"></td>
+              <td id="reviewConditionsStatus"></td>
+            </tr>
+            <tr>
+              <th>Vaccinated?</th>
+              <td id="reviewVaccinated"></td>
+              <td id="reviewVaccinatedStatus"></td>
+            </tr>
+            <tr>
+              <th>Level of Pain</th>
+              <td id="reviewPain"></td>
+              <td id="reviewPainStatus"></td>
+            </tr>
+            <tr>
+              <th>Symptoms</th>
+              <td id="reviewSymptoms"></td>
+              <td id="reviewSymptomsStatus"></td>
+            </tr>
+            <tr>
+              <th>User ID</th>
+              <td id="reviewUserId"></td>
+              <td id="reviewUserIdStatus"></td>
+            </tr>
+            <tr>
+              <th>Password</th>
+              <td id="reviewPassword"></td>
+              <td id="reviewPasswordStatus"></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
